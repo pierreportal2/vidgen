@@ -1,0 +1,64 @@
+# Animal Video Pipeline Configuration
+# Copy this file to config.yaml and add your API keys
+
+# AI Service APIs
+openai_api_key: ""  # Required for content generation and DALL-E thumbnails
+runwayml_api_key: ""  # For AI video generation
+pika_api_key: ""  # Alternative video generation
+stability_api_key: ""  # Stability AI for video generation
+luma_api_key: ""  # Luma Dream Machine (when available)
+
+# Text-to-Speech APIs
+elevenlabs_api_key: ""  # High-quality voice synthesis
+azure_speech_key: ""  # Microsoft Azure TTS
+azure_speech_region: "eastus"  # Azure region
+
+# Social Media Platform APIs
+youtube_api_key: ""  # YouTube Data API key
+youtube_access_token: ""  # OAuth2 access token for uploads
+tiktok_api_key: ""  # TikTok for Developers API
+instagram_api_key: ""  # Facebook Graph API token
+instagram_user_id: ""  # Instagram Business Account ID
+facebook_api_key: ""  # Facebook Graph API token
+facebook_page_id: ""  # Facebook Page ID
+
+# Pipeline Settings
+daily_video_count: 3  # Number of videos to generate daily
+default_platforms: 
+  - "youtube_shorts"  # Default publishing platforms
+video_quality: "high"  # high, medium, low
+auto_publish: false  # Set to true for automatic publishing
+
+# Content Settings
+preferred_voice: "nova"  # OpenAI TTS voice (alloy, echo, fable, onyx, nova, shimmer)
+video_duration_target: 30  # Target duration in seconds (15-60)
+max_facts_per_video: 3  # Number of animal facts per video
+
+# Quality Control
+min_video_duration: 15  # Minimum acceptable duration
+max_video_duration: 60  # Maximum acceptable duration
+min_resolution_height: 720  # Minimum video height
+max_file_size_mb: 100  # Maximum file size
+
+# Monitoring and Alerts
+enable_analytics: true
+log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+webhook_url: ""  # Webhook for alerts (Discord, Slack, etc.)
+
+# File Management
+output_directory: "output"
+temp_directory: "temp"
+backup_directory: "backup"
+cleanup_temp_files: true  # Clean up temporary files after processing
+
+# Advanced Settings
+rate_limit_delay: 30  # Seconds between API calls
+max_retries: 3  # Maximum retries for failed operations
+timeout_seconds: 300  # Timeout for long operations
+
+# RunwayML Timeout Settings
+max_clips_per_video: 2  # Limit clips for faster generation
+clip_timeout: 180  # Per-clip timeout in seconds (3 minutes)
+max_image_polls: 12  # Maximum image polling attempts (1 minute at 5s intervals)
+max_video_polls: 24  # Maximum video polling attempts (2 minutes at 5s intervals)
+poll_interval: 5  # Seconds between polling attempts
